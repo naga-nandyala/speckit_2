@@ -29,12 +29,12 @@ This is a Next.js web application with App Router:
 
 **Purpose**: Project initialization and basic structure
 
-- [ ] T001 Install Vitest and React Testing Library with dependencies (@testing-library/react, @testing-library/jest-dom, @vitejs/plugin-react, happy-dom)
-- [ ] T002 [P] Create vitest.config.ts with React plugin configuration and test environment setup
-- [ ] T003 [P] Install Zod validation library for form and data validation
-- [ ] T004 [P] Create project folder structure: src/server/models/, src/server/services/, src/server/storage/, src/components/, src/lib/, src/types/, __tests__/components/, __tests__/integration/, __tests__/utils/
-- [ ] T005 [P] Create app/actions/ directory for Next.js Server Actions
-- [ ] T006 [P] Create app/expenses/ directory structure for expense-related pages
+- [x] T001 Install Vitest and React Testing Library with dependencies (@testing-library/react, @testing-library/jest-dom, @vitejs/plugin-react, happy-dom)
+- [x] T002 [P] Create vitest.config.ts with React plugin configuration and test environment setup
+- [x] T003 [P] Install Zod validation library for form and data validation
+- [x] T004 [P] Create project folder structure: src/server/models/, src/server/services/, src/server/storage/, src/components/, src/lib/, src/types/, __tests__/components/, __tests__/integration/, __tests__/utils/
+- [x] T005 [P] Create app/actions/ directory for Next.js Server Actions
+- [x] T006 [P] Create app/expenses/ directory structure for expense-related pages
 
 ---
 
@@ -44,15 +44,15 @@ This is a Next.js web application with App Router:
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
-- [ ] T007 [P] Define EXPENSE_CATEGORIES constant and ExpenseCategory type in src/types/expense.ts
-- [ ] T008 [P] Define Expense interface in src/types/expense.ts with id, amount, date, category, description, createdAt fields
-- [ ] T009 [P] Define CreateExpenseInput and ValidatedExpense interfaces in src/types/expense.ts
-- [ ] T010 [P] Define ExpenseSummary and CategoryBreakdown interfaces in src/types/expense.ts
-- [ ] T011 Create Zod validation schema CreateExpenseSchema in src/server/models/expense.ts with amount, date, category, description validation per data-model.md
-- [ ] T012 Create localStorage wrapper functions in src/lib/storage.ts: getAllExpenses(), saveExpenses(), addExpense(), deleteExpense() with error handling for quota exceeded and JSON parsing
-- [ ] T013 Create formatCurrency() utility in src/lib/utils.ts using Intl.NumberFormat for USD currency formatting
-- [ ] T014 [P] Create formatDate() utility in src/lib/utils.ts using Intl.DateTimeFormat for localized date display
-- [ ] T015 Create calculateSummary() function in src/server/services/expenseService.ts implementing the logic from data-model.md (total, category breakdown, recent 10, average, date range)
+- [x] T007 [P] Define EXPENSE_CATEGORIES constant and ExpenseCategory type in src/types/expense.ts
+- [x] T008 [P] Define Expense interface in src/types/expense.ts with id, amount, date, category, description, createdAt fields
+- [x] T009 [P] Define CreateExpenseInput and ValidatedExpense interfaces in src/types/expense.ts
+- [x] T010 [P] Define ExpenseSummary and CategoryBreakdown interfaces in src/types/expense.ts
+- [x] T011 Create Zod validation schema CreateExpenseSchema in src/server/models/expense.ts with amount, date, category, description validation per data-model.md
+- [x] T012 Create localStorage wrapper functions in src/lib/storage.ts: getAllExpenses(), saveExpenses(), addExpense(), deleteExpense() with error handling for quota exceeded and JSON parsing
+- [x] T013 Create formatCurrency() utility in src/lib/utils.ts using Intl.NumberFormat for USD currency formatting
+- [x] T014 [P] Create formatDate() utility in src/lib/utils.ts using Intl.DateTimeFormat for localized date display
+- [x] T015 Create calculateSummary() function in src/server/services/expenseService.ts implementing the logic from data-model.md (total, category breakdown, recent 10, average, date range)
 
 **Checkpoint**: Foundation ready - user story implementation can now begin in parallel
 
@@ -66,13 +66,13 @@ This is a Next.js web application with App Router:
 
 ### Implementation for User Story 1
 
-- [ ] T016 [US1] Create addExpense Server Action in app/actions/expenses.ts that accepts FormData, validates with CreateExpenseSchema, generates UUID and timestamp, returns ValidatedExpense or error object
-- [ ] T017 [US1] Create ExpenseForm client component in src/components/ExpenseForm.tsx with form fields (amount, date with default today, category dropdown, description textarea), client-side validation, and useFormState hook to call Server Action
-- [ ] T018 [US1] Create app/expenses/add/page.tsx with ExpenseForm component and page title "Add Expense"
-- [ ] T019 [US1] Add form submission handler in ExpenseForm that receives validated expense from Server Action and calls addExpense() from storage.ts to persist to localStorage
-- [ ] T020 [US1] Add success redirect to dashboard (/) after successful expense creation in ExpenseForm
-- [ ] T021 [US1] Add inline error display for validation errors in ExpenseForm (field-specific errors from Server Action)
-- [ ] T022 [US1] Add "Add Expense" navigation button/link in app/layout.tsx or create navigation component
+- [x] T016 [US1] Create addExpense Server Action in app/actions/expenses.ts that accepts FormData, validates with CreateExpenseSchema, generates UUID and timestamp, returns ValidatedExpense or error object
+- [x] T017 [US1] Create ExpenseForm client component in src/components/ExpenseForm.tsx with form fields (amount, date with default today, category dropdown, description textarea), client-side validation, and useFormState hook to call Server Action
+- [x] T018 [US1] Create app/expenses/add/page.tsx with ExpenseForm component and page title "Add Expense"
+- [x] T019 [US1] Add form submission handler in ExpenseForm that receives validated expense from Server Action and calls addExpense() from storage.ts to persist to localStorage
+- [x] T020 [US1] Add success redirect to dashboard (/) after successful expense creation in ExpenseForm
+- [x] T021 [US1] Add inline error display for validation errors in ExpenseForm (field-specific errors from Server Action)
+- [x] T022 [US1] Add "Add Expense" navigation button/link in app/layout.tsx or create navigation component
 
 **Checkpoint**: At this point, User Story 1 should be fully functional - users can add expenses and they persist in localStorage
 
@@ -86,12 +86,12 @@ This is a Next.js web application with App Router:
 
 ### Implementation for User Story 2
 
-- [ ] T023 [P] [US2] Create ExpenseItem component in src/components/ExpenseItem.tsx to display single expense as card/row with formatted amount (formatCurrency), formatted date (formatDate), category badge, and description
-- [ ] T024 [P] [US2] Create CategoryBadge component in src/components/CategoryBadge.tsx to display category with color-coded styling for each category type
-- [ ] T025 [US2] Create ExpenseList client component in src/components/ExpenseList.tsx with useEffect to load expenses from localStorage, sort by date descending, handle empty state with "No expenses yet" message, and render ExpenseItem components
-- [ ] T026 [US2] Create app/expenses/page.tsx with ExpenseList component and page title "Expense History"
-- [ ] T027 [US2] Add loading state to ExpenseList with isLoaded flag to prevent hydration mismatch (SSR compatibility)
-- [ ] T028 [US2] Add "View All Expenses" navigation link in app/layout.tsx or navigation component
+- [x] T023 [P] [US2] Create ExpenseItem component in src/components/ExpenseItem.tsx to display single expense as card/row with formatted amount (formatCurrency), formatted date (formatDate), category badge, and description
+- [x] T024 [P] [US2] Create CategoryBadge component in src/components/CategoryBadge.tsx to display category with color-coded styling for each category type
+- [x] T025 [US2] Create ExpenseList client component in src/components/ExpenseList.tsx with useEffect to load expenses from localStorage, sort by date descending, handle empty state with "No expenses yet" message, and render ExpenseItem components
+- [x] T026 [US2] Create app/expenses/page.tsx with ExpenseList component and page title "Expense History"
+- [x] T027 [US2] Add loading state to ExpenseList with isLoaded flag to prevent hydration mismatch (SSR compatibility)
+- [x] T028 [US2] Add "View All Expenses" navigation link in app/layout.tsx or navigation component
 
 **Checkpoint**: At this point, User Stories 1 AND 2 should both work independently - users can add expenses and view their complete history
 
@@ -105,14 +105,14 @@ This is a Next.js web application with App Router:
 
 ### Implementation for User Story 3
 
-- [ ] T029 [US3] Create Dashboard client component in src/components/Dashboard.tsx with useEffect to load expenses from localStorage and calculate summary using calculateSummary()
-- [ ] T030 [US3] Add total spending display section in Dashboard component with large formatted currency amount and expense count
-- [ ] T031 [US3] Add category breakdown section in Dashboard component displaying CategoryBreakdown array with category name, total amount, percentage, and horizontal bar visualization
-- [ ] T032 [US3] Add recent expenses section in Dashboard component showing last 10 expenses from ExpenseSummary.recentExpenses with formatted details
-- [ ] T033 [US3] Add average expense display in Dashboard component below total spending
-- [ ] T034 [US3] Add empty state handling in Dashboard component when no expenses exist (show $0.00 total and prompt to add first expense)
-- [ ] T035 [US3] Modify app/page.tsx to use Dashboard component as homepage
-- [ ] T036 [US3] Add loading state to Dashboard with SSR-safe data loading pattern
+- [x] T029 [US3] Create Dashboard client component in src/components/Dashboard.tsx with useEffect to load expenses from localStorage and calculate summary using calculateSummary()
+- [x] T030 [US3] Add total spending display section in Dashboard component with large formatted currency amount and expense count
+- [x] T031 [US3] Add category breakdown section in Dashboard component displaying CategoryBreakdown array with category name, total amount, percentage, and horizontal bar visualization
+- [x] T032 [US3] Add recent expenses section in Dashboard component showing last 10 expenses from ExpenseSummary.recentExpenses with formatted details
+- [x] T033 [US3] Add average expense display in Dashboard component below total spending
+- [x] T034 [US3] Add empty state handling in Dashboard component when no expenses exist (show $0.00 total and prompt to add first expense)
+- [x] T035 [US3] Modify app/page.tsx to use Dashboard component as homepage
+- [x] T036 [US3] Add loading state to Dashboard with SSR-safe data loading pattern
 
 **Checkpoint**: All core user stories (US1, US2, US3) should now be independently functional - users can add, view, and analyze their expenses
 
@@ -126,12 +126,12 @@ This is a Next.js web application with App Router:
 
 ### Implementation for User Story 4
 
-- [ ] T037 [US4] Add delete button to ExpenseItem component with trash icon or "Delete" text
-- [ ] T038 [US4] Add delete handler in ExpenseItem that accepts onDelete callback prop from parent
-- [ ] T039 [US4] Implement onDelete handler in ExpenseList component that shows browser confirm() dialog with message "Delete this expense? This cannot be undone."
-- [ ] T040 [US4] Call deleteExpense() from storage.ts in delete handler to remove from localStorage
-- [ ] T041 [US4] Update local state in ExpenseList to remove deleted expense and trigger re-render
-- [ ] T042 [US4] Test that Dashboard totals and category breakdown automatically update after deletion (verify calculateSummary() is called with updated data)
+- [x] T037 [US4] Add delete button to ExpenseItem component with trash icon or "Delete" text
+- [x] T038 [US4] Add delete handler in ExpenseItem that accepts onDelete callback prop from parent
+- [x] T039 [US4] Implement onDelete handler in ExpenseList component that shows browser confirm() dialog with message "Delete this expense? This cannot be undone."
+- [x] T040 [US4] Call deleteExpense() from storage.ts in delete handler to remove from localStorage
+- [x] T041 [US4] Update local state in ExpenseList to remove deleted expense and trigger re-render
+- [x] T042 [US4] Test that Dashboard totals and category breakdown automatically update after deletion (verify calculateSummary() is called with updated data)
 
 **Checkpoint**: All user stories should now be independently functional - complete CRUD operations for expenses
 
