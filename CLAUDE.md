@@ -178,3 +178,10 @@ The workflow enforces separation between:
 - **What/Why** (spec.md) ← business stakeholders
 - **How** (plan.md, data-model.md, contracts/) ← technical design
 - **Execution** (tasks.md) ← implementation tracking
+
+## Active Technologies
+- TypeScript 5.x with Next.js 16.1.6 and React 19.2.3 + Next.js (App Router, Route Handlers, Server Actions), Tailwind CSS v4 (001-expense-tracker)
+- Browser localStorage (client-side persistence, no backend database) (001-expense-tracker)
+
+## Recent Changes
+- 001-expense-tracker: Added TypeScript 5.x with Next.js 16.1.6 and React 19.2.3 + Next.js (App Router, Route Handlers, Server Actions), Tailwind CSS v4
